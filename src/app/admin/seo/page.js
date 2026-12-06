@@ -66,7 +66,7 @@ function mapItemToSeoForm(tabKey, item) {
         `https://maximtrip.in/Holiday_Category/category?q=${item.Slug || ""}`,
       robots: item.robots || "Index, Follow",
       schemaMarkup: item.schemaMarkup || "CollectionPage",
-      ogImage: item.image || "/images/kashmir/dal-lake-hero.png",
+      ogImage: item.image || "/images/hero/hero-dal-lake.jpg",
     };
   }
 
@@ -87,7 +87,7 @@ function mapItemToSeoForm(tabKey, item) {
     canonicalUrl: item.canonicalUrl || `https://maximtrip.in/${section}/${item.slug || ""}`,
     robots: item.robots || "Index, Follow",
     schemaMarkup: item.schemaMarkup || defaultSchema,
-    ogImage: item.image || "/images/kashmir/dal-lake-hero.png",
+    ogImage: item.image || "/images/hero/hero-dal-lake.jpg",
   };
 }
 

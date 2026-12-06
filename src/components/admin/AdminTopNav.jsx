@@ -29,9 +29,9 @@ export default function AdminTopNav() {
     { label: "FAQs", href: "/admin/faqs", icon: HelpCircle },
     { label: "Footer", href: "/admin/footer", icon: LayoutGrid },
     { label: "Enquiries", href: "/admin/enquiries", icon: Mail },
-    // { label: "Categories", href: "/admin/categories", icon: Layers },
-    // { label: "Pages", href: "/admin/pages", icon: FileText },
-
+    { label: "Categories", href: "/admin/categories", icon: Layers },
+    { label: "Pages", href: "/admin/pages", icon: FileText },
+    { label: "SEO", href: "/admin/seo", icon: Search },
   ];
 
   return (
@@ -63,10 +63,10 @@ export default function AdminTopNav() {
         </nav>
 
         <div className="adm-nav-actions">
-          {/* <Link href="/" target="_blank" className="adm-nav-util-btn">
+          <Link href="/" target="_blank" className="adm-nav-util-btn">
             <Globe size={14} />
             <span>Website</span>
-          </Link> */}
+          </Link>
           <button
             type="button"
             onClick={() => auth.logout()}

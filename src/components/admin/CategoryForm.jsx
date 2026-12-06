@@ -24,7 +24,7 @@ import {
 const EMPTY_FORM = {
   categoryName: "",
   Slug: "",
-  image: "/images/kashmir/dal-lake-hero.png",
+  image: "/images/hero/hero-dal-lake.jpg",
   headline: "",
   detail: "",
   subcategoryFAQ: "",
@@ -86,7 +86,7 @@ export default function CategoryForm({ categoryId = null }) {
           setFormData({
             categoryName: cat.categoryName || "",
             Slug: cat.Slug || "",
-            image: cat.image || "/images/kashmir/dal-lake-hero.png",
+            image: cat.image || "/images/hero/hero-dal-lake.jpg",
             headline: cat.headline || "",
             detail: cat.detail || "",
             subcategoryFAQ: cat.subcategoryFAQ || "",
@@ -132,7 +132,7 @@ export default function CategoryForm({ categoryId = null }) {
       const payload = {
         ...formData,
         Slug: formData.Slug || slugify(formData.categoryName),
-        image: formData.image || "/images/kashmir/dal-lake-hero.png",
+        image: formData.image || "/images/hero/hero-dal-lake.jpg",
         subcategoryFAQ: validFaqs.length > 0 ? JSON.stringify(validFaqs) : "",
       };
 

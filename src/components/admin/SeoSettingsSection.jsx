@@ -31,7 +31,7 @@ export default function SeoSettingsSection({
   fallbackDescription = "",
   slug = "",
   section = "destinations",
-  previewImage = "/images/kashmir/dal-lake-hero.png",
+  previewImage = "/images/hero/hero-dal-lake.jpg",
   onChange,
 }) {
   const defaultCanonical = canonicalUrl || `https://maximtrip.in/${section}/${slug || "kashmir"}`;

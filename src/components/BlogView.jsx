@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { api } from "@/lib/api";
+import { applyClientSeo } from "@/lib/seo";
 import Navbar from "@/components/Navbar";
 import FaqSection from "@/components/FaqSection";
 import Footer from "@/components/Footer";
@@ -27,9 +28,19 @@ export default function BlogView({ initialSlug }) {
         const data = res.data || res.dataBySlug;
         if (res.success && data) {
           setBlog(data);
-          if (data.metaTitle || data.title) {
-            document.title = `${data.metaTitle || data.title} | Maximtrip`;
-          }
+          applyClientSeo({
+            metaTitle: data.metaTitle || data.title,
+            metaDescription: data.metaDescription || data.shotDescription,
+            focusKeyword: data.focusKeyword,
+            secondaryKeywords: data.metaKeyword,
+            canonicalUrl: data.canonicalUrl,
+            robots: data.robots,
+            schemaMarkup: data.schemaMarkup || "BlogPosting",
+            image: data.image,
+            fallbackTitle: data.title,
+            fallbackDescription: data.shotDescription,
+            fallbackPath: `/Travel_Blogs/travel?q=${slug}`,
+          });
           return;
         }
       } catch (err) {

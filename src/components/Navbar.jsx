@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { api } from "@/lib/api";
 import {
   Plane,
   Building2,
@@ -17,6 +18,24 @@ export default function Navbar({ onOpenEnquiry }) {
   const router = useRouter();
   const [activeNavTab, setActiveNavTab] = useState("holidays");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [contactPhone, setContactPhone] = useState("+91-9622289696");
+
+  useEffect(() => {
+    let active = true;
+    api
+      .getSettings()
+      .then((res) => {
+        if (active && res?.success && res.data?.phone) {
+          setContactPhone(String(res.data.phone).trim());
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const telHref = `tel:${contactPhone.replace(/[^\d+]/g, "") || "+919622289696"}`;
 
   const handleTabClick = (tab) => {
     setActiveNavTab(tab);
@@ -138,11 +157,11 @@ export default function Navbar({ onOpenEnquiry }) {
 
           {/* Right: Phone Capsule + Quick Enquiry + Mobile Menu */}
           <div className="mt-navbar-right">
-            <a href="tel:+919622289696" className="mt-nav-phone">
+            <a href={telHref} className="mt-nav-phone">
               <span className="mt-nav-phone-circle">
                 <Phone size={12} strokeWidth={2.4} />
               </span>
-              <span>+91-9622289696</span>
+              <span>{contactPhone}</span>
             </a>
 
             <button
@@ -196,9 +215,9 @@ export default function Navbar({ onOpenEnquiry }) {
             >
               FAQs
             </button>
-            <a href="tel:+919622289696" className="mt-mobile-phone-link">
+            <a href={telHref} className="mt-mobile-phone-link">
               <Phone size={14} strokeWidth={2.3} />
-              <span>+91-9622289696</span>
+              <span>{contactPhone}</span>
             </a>
             <button
               type="button"

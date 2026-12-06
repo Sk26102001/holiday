@@ -23,7 +23,7 @@ const EMPTY_FORM = {
   slug: "",
   shotDescription: "",
   description: "",
-  image: "/images/kashmir/dal-lake-hero.png",
+  image: "/images/hero/hero-dal-lake.jpg",
   status: "Active",
   metaTitle: "",
   metaKeyword: "",
@@ -72,7 +72,7 @@ export default function CustomPageForm({ pageId = null }) {
             slug: full.slug || "",
             shotDescription: full.shotDescription || "",
             description: full.description || "",
-            image: full.image || "/images/kashmir/dal-lake-hero.png",
+            image: full.image || "/images/hero/hero-dal-lake.jpg",
             status: full.status || "Active",
             metaTitle: full.metaTitle || "",
             metaKeyword: full.metaKeyword || "",
@@ -114,7 +114,7 @@ export default function CustomPageForm({ pageId = null }) {
       const payload = {
         ...formData,
         slug: formData.slug || slugify(formData.title),
-        image: formData.image || "/images/kashmir/dal-lake-hero.png",
+        image: formData.image || "/images/hero/hero-dal-lake.jpg",
       };
       const res = isEditing
         ? await api.updatePage(pageId, payload)

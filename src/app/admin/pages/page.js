@@ -91,7 +91,7 @@ export default function AdminPagesListPage() {
         slug: `${src.slug || slugify(src.title)}-${suffix}`,
         shotDescription: src.shotDescription || "",
         description: src.description || "<p>Copied custom page content.</p>",
-        image: src.image || "/images/kashmir/dal-lake-hero.png",
+        image: src.image || "/images/hero/hero-dal-lake.jpg",
         status: "Draft",
         metaTitle: src.metaTitle || "",
         metaKeyword: src.metaKeyword || "",
@@ -228,7 +228,7 @@ export default function AdminPagesListPage() {
                     <td>
                       <div className="adm-title-cell">
                         <img
-                          src={item.image || "/images/kashmir/dal-lake-hero.png"}
+                          src={item.image || "/images/hero/hero-dal-lake.jpg"}
                           alt={item.title}
                           className="adm-row-thumb"
                         />

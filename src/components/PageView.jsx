@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { api } from "@/lib/api";
+import { applyClientSeo } from "@/lib/seo";
 import Navbar from "@/components/Navbar";
 import FaqSection from "@/components/FaqSection";
 import Footer from "@/components/Footer";
@@ -44,9 +45,19 @@ export default function PageView({ initialSlug }) {
         const data = res.data || res.dataBySlug;
         if (res.success && data) {
           setPageData(data);
-          if (data.metaTitle || data.title) {
-            document.title = `${data.metaTitle || data.title} | Maximtrip`;
-          }
+          applyClientSeo({
+            metaTitle: data.metaTitle || data.title,
+            metaDescription: data.metaDescription || data.shotDescription,
+            focusKeyword: data.focusKeyword,
+            secondaryKeywords: data.metaKeyword,
+            canonicalUrl: data.canonicalUrl,
+            robots: data.robots,
+            schemaMarkup: data.schemaMarkup || "WebPage",
+            image: data.image,
+            fallbackTitle: data.title,
+            fallbackDescription: data.shotDescription,
+            fallbackPath: `/Pages/page?q=${slug}`,
+          });
           return;
         }
       } catch (err) {

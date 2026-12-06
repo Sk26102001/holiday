@@ -4,6 +4,7 @@ import { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { api } from "@/lib/api";
+import { applyClientSeo } from "@/lib/seo";
 import Navbar from "@/components/Navbar";
 import FaqSection from "@/components/FaqSection";
 import Footer from "@/components/Footer";
@@ -39,9 +40,19 @@ export default function CategoryView({ initialSlug }) {
         const cat = res.dataBySlug || res.data;
         if (res.success && cat) {
           setCategory(cat);
-          if (cat.metaTitle) {
-            document.title = `${cat.metaTitle} | Maximtrip`;
-          }
+          applyClientSeo({
+            metaTitle: cat.metaTitle || cat.categoryName,
+            metaDescription: cat.metaDiscription || cat.headline,
+            focusKeyword: cat.focusKeyword,
+            secondaryKeywords: cat.metaKeywords,
+            canonicalUrl: cat.canonicalUrl,
+            robots: cat.robots,
+            schemaMarkup: cat.schemaMarkup || "CollectionPage",
+            image: cat.image,
+            fallbackTitle: cat.categoryName,
+            fallbackDescription: cat.headline,
+            fallbackPath: `/Holiday_Category/category?q=${slug}`,
+          });
         }
       } catch (err) {
         console.error("Failed to load category:", err);

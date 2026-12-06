@@ -12,6 +12,8 @@ import {
   Calendar,
   LayoutGrid,
   ArrowRight,
+  Layers,
+  Search,
 } from "lucide-react";
 
 function MountainArt({ color = "#9EC5F8" }) {
@@ -241,6 +243,33 @@ export default function AdminDashboard() {
       href: "/admin/enquiries",
       icon: Mail,
       iconColor: "#0A66E6",
+      art: <ChecklistArt />,
+    },
+    {
+      title: "Categories",
+      desc: "Organize tour categories, filters & category SEO.",
+      cta: "Manage Categories",
+      href: "/admin/categories",
+      icon: Layers,
+      iconColor: "#0A66E6",
+      art: <MountainArt color="#92C5FA" />,
+    },
+    {
+      title: "Custom Pages",
+      desc: "Create About Us, Policies and custom info pages.",
+      cta: "Manage Pages",
+      href: "/admin/pages",
+      icon: FileText,
+      iconColor: "#F97316",
+      art: <HeritageArt />,
+    },
+    {
+      title: "SEO Settings",
+      desc: "Configure Meta Tags, Canonical URLs & Schema Markup.",
+      cta: "Manage SEO",
+      href: "/admin/seo",
+      icon: Search,
+      iconColor: "#7C3AED",
       art: <ChecklistArt />,
     },
   ];

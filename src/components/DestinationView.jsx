@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { api } from "@/lib/api";
+import { applyClientSeo } from "@/lib/seo";
 import Navbar from "@/components/Navbar";
 import FaqSection from "@/components/FaqSection";
 import Footer from "@/components/Footer";
@@ -27,9 +28,19 @@ export default function DestinationView({ initialSlug }) {
         const data = res.data || res.dataBySlug;
         if (res.success && data) {
           setDestination(data);
-          if (data.metaTitle || data.title) {
-            document.title = `${data.metaTitle || data.title} | Maximtrip`;
-          }
+          applyClientSeo({
+            metaTitle: data.metaTitle || data.title,
+            metaDescription: data.metaDescription || data.shotDescription,
+            focusKeyword: data.focusKeyword,
+            secondaryKeywords: data.metaKeyword,
+            canonicalUrl: data.canonicalUrl,
+            robots: data.robots,
+            schemaMarkup: data.schemaMarkup || "TouristDestination",
+            image: data.image,
+            fallbackTitle: data.title,
+            fallbackDescription: data.shotDescription,
+            fallbackPath: `/Popular_Destinations/destination?q=${slug}`,
+          });
           return;
         }
       } catch (err) {

@@ -236,12 +236,19 @@ export default function BlogForm({ blogId = null }) {
                             .replace(/[^\w\s-]/g, "")
                             .replace(/[\s_-]+/g, "-")
                             .replace(/^-+|-+$/g, "");
-                          setFormData((prev) => ({
-                            ...prev,
-                            title: val,
-                            slug: isEditing ? prev.slug : s,
-                            metaTitle: prev.metaTitle || `${val} | Maximtrip Blog`,
-                          }));
+                          setFormData((prev) => {
+                            const prevAuto = prev.title ? `${prev.title} | Maximtrip Blog` : "";
+                            const nextAuto = val ? `${val} | Maximtrip Blog` : "";
+                            return {
+                              ...prev,
+                              title: val,
+                              slug: isEditing ? prev.slug : s,
+                              metaTitle:
+                                !isEditing && (!prev.metaTitle || prev.metaTitle === prevAuto)
+                                  ? nextAuto
+                                  : prev.metaTitle,
+                            };
+                          });
                         }}
                         placeholder="Best Time to Visit Kashmir"
                         required

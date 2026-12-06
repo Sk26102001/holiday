@@ -3,6 +3,7 @@
 import { useState, useEffect, useMemo } from "react";
 import { useSearchParams } from "next/navigation";
 import { api } from "@/lib/api";
+import { applyClientSeo } from "@/lib/seo";
 import { handleDateContainerClick } from "@/lib/openDatePicker";
 import Navbar from "@/components/Navbar";
 import FaqSection from "@/components/FaqSection";
@@ -102,9 +103,19 @@ export default function PackageView({ initialSlug }) {
         const data = res.dataBySlug || res.data;
         if (res.success && data) {
           setDbPkg(data);
-          if (data.headline) {
-            document.title = `${data.headline} | Maximtrip`;
-          }
+          applyClientSeo({
+            metaTitle: data.metaTitle || data.headline,
+            metaDescription: data.metaDescription || data.shortDescription,
+            focusKeyword: data.focusKeyword,
+            secondaryKeywords: data.metaKeywords,
+            canonicalUrl: data.canonicalUrl,
+            robots: data.robots,
+            schemaMarkup: data.schemaMarkup || "TouristTrip",
+            image: data.featureImage || data.heroImage,
+            fallbackTitle: data.headline,
+            fallbackDescription: data.shortDescription,
+            fallbackPath: `/Holiday_Packages/package?q=${slug}`,
+          });
           return;
         }
       } catch (err) {

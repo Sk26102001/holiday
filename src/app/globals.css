@@ -1754,6 +1754,10 @@ img {
   gap: 20px;
 }
 
+.mt-subpage-main .mt-blogs-grid {
+  margin-bottom: 44px;
+}
+
 .mt-blog-split-card {
   background: #FFFFFF;
   border: 1px solid #DCE8F8;

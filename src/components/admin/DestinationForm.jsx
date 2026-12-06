@@ -206,12 +206,19 @@ export default function DestinationForm({ destinationId = null }) {
                               .replace(/[^\w\s-]/g, "")
                               .replace(/[\s_-]+/g, "-")
                               .replace(/^-+|-+$/g, "");
-                            setFormData((prev) => ({
-                              ...prev,
-                              title: val,
-                              slug: isEditing ? prev.slug : s,
-                              metaTitle: prev.metaTitle || `${val} Travel Guide | Maximtrip`,
-                            }));
+                            setFormData((prev) => {
+                              const prevAuto = prev.title ? `${prev.title} Travel Guide | Maximtrip` : "";
+                              const nextAuto = val ? `${val} Travel Guide | Maximtrip` : "";
+                              return {
+                                ...prev,
+                                title: val,
+                                slug: isEditing ? prev.slug : s,
+                                metaTitle:
+                                  !isEditing && (!prev.metaTitle || prev.metaTitle === prevAuto)
+                                    ? nextAuto
+                                    : prev.metaTitle,
+                              };
+                            });
                           }}
                           placeholder="Srinagar"
                           required

@@ -1,5 +1,11 @@
 import { Suspense } from "react";
 import PageView from "@/components/PageView";
+import { getPageSeoMetadata } from "@/lib/seoServer";
+
+export async function generateMetadata({ searchParams }) {
+  const sp = await searchParams;
+  return getPageSeoMetadata(sp?.q);
+}
 
 export default async function LegacyCustomPage({ searchParams }) {
   const sp = await searchParams;

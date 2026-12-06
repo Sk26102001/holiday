@@ -170,12 +170,19 @@ export default function PackageForm({ packageId = null }) {
       .replace(/[^\w\s-]/g, "")
       .replace(/[\s_-]+/g, "-")
       .replace(/^-+|-+$/g, "");
-    setFormData((prev) => ({
-      ...prev,
-      headline: val,
-      slug: isEditing ? prev.slug : slugified,
-      metaTitle: prev.metaTitle || `${val} | Maximtrip`,
-    }));
+    setFormData((prev) => {
+      const prevAuto = prev.headline ? `${prev.headline} | Maximtrip` : "";
+      const nextAuto = val ? `${val} | Maximtrip` : "";
+      return {
+        ...prev,
+        headline: val,
+        slug: isEditing ? prev.slug : slugified,
+        metaTitle:
+          !isEditing && (!prev.metaTitle || prev.metaTitle === prevAuto)
+            ? nextAuto
+            : prev.metaTitle,
+      };
+    });
   };
 
   const handleAddDay = () => {

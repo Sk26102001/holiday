@@ -1,7 +1,27 @@
 "use client";
 
+import { useState, useEffect } from "react";
+import { api } from "@/lib/api";
+
 export default function WhatsAppButton() {
-  const phoneNumber = "919622289696";
+  const [phoneNumber, setPhoneNumber] = useState("919622289696");
+
+  useEffect(() => {
+    let active = true;
+    api
+      .getSettings()
+      .then((res) => {
+        if (active && res?.success && res.data?.whatsappNumber) {
+          const digits = String(res.data.whatsappNumber).replace(/[^\d]/g, "");
+          if (digits) setPhoneNumber(digits);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
+
   const defaultMessage =
     "Hello Maximtrip! I would like to inquire about Kashmir holiday packages and custom travel plans.";
   const whatsappUrl = `https://api.whatsapp.com/send?phone=${phoneNumber}&text=${encodeURIComponent(

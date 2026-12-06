@@ -93,7 +93,7 @@ export default function AdminCategoriesListPage() {
       const payload = {
         categoryName: `${cat.categoryName} Copy`,
         Slug: `${cat.Slug || slugify(cat.categoryName)}-${suffix}`,
-        image: cat.image || "/images/kashmir/dal-lake-hero.png",
+        image: cat.image || "/images/hero/hero-dal-lake.jpg",
         headline: cat.headline || "",
         detail: cat.detail || "",
         subcategoryFAQ: cat.subcategoryFAQ || "",
@@ -212,7 +212,7 @@ export default function AdminCategoriesListPage() {
                     <td>
                       <div className="adm-title-cell">
                         <img
-                          src={cat.image || "/images/kashmir/dal-lake-hero.png"}
+                          src={cat.image || "/images/hero/hero-dal-lake.jpg"}
                           alt={cat.categoryName}
                           className="adm-row-thumb"
                         />
